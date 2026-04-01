@@ -17,10 +17,23 @@
 ## 1. Project Overview
 
 ### Goal
-Build an AI bot for the **Chain Reaction (Critical Mass)** board game using:
-1. Pure alpha-beta search engine with heuristics (complete)
-2. RL training pipeline using self-play + MCTS + Neural Network
-3. Optimize for GPU usage (2x T4 GPUs on Kaggle)
+Build an AI bot for the **Chain Reaction (Critical Mass)** board game:
+1. **Production Bot**: Pure alpha-beta search engine with heuristics (complete)
+2. **RL Pipeline**: Self-play + MCTS + Neural Network (Work in Progress)
+3. **GPU Optimization**: Kaggle training with 2x T4 GPUs
+
+### Project Structure
+```
+critical_mass_bot.py           # Production-ready heuristic bot (1064 lines)
+chain-reaction-rl-pipeline/    # WIP: RL training pipeline
+├── README.md                  # Quick overview
+├── PROJECT_REPORT.md          # This detailed report
+├── bot.py                     # Game engine
+├── nn.py                      # Neural network
+├── self_play.py               # MCTS self-play
+├── train.py                   # Training loop
+└── chain_reaction_train.ipynb # Kaggle notebook
+```
 
 ### Board Game Rules
 - 12x8 grid board (96 cells)
