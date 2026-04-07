@@ -664,12 +664,13 @@ def quiesce(owner, orbs, pid, alpha, beta, h_ref, cnt, mc, ply, max_ply=6):
 # ---------------------------------------------------------------------------
 
 class SearchEngine:
-    __slots__ = ['tt', 'killers', 'history', 't0', 'nodes']
+    __slots__ = ['tt', 'killers', 'history', 'pv_table', 't0', 'nodes']
 
     def __init__(self):
         self.tt      = TranspositionTable()
         self.killers = KillerTable()
         self.history = HistoryTable()
+        self.pv_table = {}
         self.t0      = 0.0
         self.nodes   = 0
 
@@ -751,11 +752,13 @@ class SearchEngine:
                               prev=prev,
                               threat=threat,
                               nn_priors=nn_priors)
-
+        
         # TT best-move to front
         if tt_bm is not None and tt_bm in moves:
             moves.remove(tt_bm)
             moves.insert(0, tt_bm)
+        
+        
 
         if not moves:
             return evaluate(owner, orbs, pid, cnt)
@@ -788,7 +791,7 @@ class SearchEngine:
                 # Quiet moves late in the list are searched at reduced depth.
                 # A re-search at full depth happens only if the score beats alpha.
                 reduce = 0
-                if depth >= 3 and i >= 4:
+                if depth >= 3 and i >= 3 + depth // 3:
                     is_quiet = (pre_orb < pre_cr - 1
                                 and mv not in self.killers.get(ply)
                                 and not threat[mv])
@@ -813,6 +816,7 @@ class SearchEngine:
             if sc > best_sc:
                 best_sc = sc
                 best_mv = mv
+                self.pv_table[ply] = mv
 
             if sc > alpha: alpha = sc
 
