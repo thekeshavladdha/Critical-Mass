@@ -70,5 +70,44 @@ The `chain-reaction-rl-pipeline/` folder contains a reinforcement learning pipel
 
 See `chain-reaction-rl-pipeline/README.md` for details.
 
+## Features
+
+- Alpha-Beta Negamax Search
+- Transposition Tables (Zobrist Hashing)
+- Iterative Deepening
+- Quiescence Search
+- Reinforcement Learning Pipeline
+- Monte Carlo Tree Search (MCTS)
+- Neural Network Training
+
+---
+
+## AI Architecture
+
+Critical-Mass uses a hybrid AI architecture:
+
+1. Classical Game AI
+   - Alpha-Beta Pruning
+   - Negamax Search
+   - Move Ordering
+
+2. Reinforcement Learning
+   - Self-play training
+   - Neural network evaluation
+   - Policy optimization
+
+3. Performance Optimizations
+   - Transposition Tables
+   - Zobrist Hashing
+   - Iterative Deepening
+---
+
+## Future Improvements
+
+- Parallel Search
+- GPU Training
+- Opening Book
+- Improved Heuristics
+
 ## License
 MIT License - See LICENSE file
